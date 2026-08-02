@@ -179,7 +179,7 @@ $downloadButton.Add_Click({
 
     $ytDlp = Find-Executable "yt-dlp" (Join-Path $toolsDir "yt-dlp.exe")
     if (-not $ytDlp) {
-        [System.Windows.Forms.MessageBox]::Show("未找到 yt-dlp。请先点击“安装/更新依赖”。", "缺少依赖") | Out-Null
+        [System.Windows.Forms.MessageBox]::Show("未找到 yt-dlp。请先点击安装/更新依赖按钮。", "缺少依赖") | Out-Null
         return
     }
 
