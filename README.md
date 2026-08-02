@@ -2,6 +2,8 @@
 
 一个基于 [`yt-dlp`](https://github.com/yt-dlp/yt-dlp) 的 Codex 插件。向 Codex 发送 YouTube 链接，即可下载视频、提取 MP3、获取字幕或下载播放列表。
 
+本仓库也提供完全脱离 Codex 的独立下载器。Windows 用户可以双击使用图形界面；macOS/Linux 用户可以直接运行命令行脚本。
+
 ## 功能
 
 - 最佳兼容画质视频，优先合并为 MP4
@@ -10,6 +12,64 @@
 - YouTube Shorts 和播放列表
 - 可选读取本机 Chrome 登录状态
 - 默认不覆盖已有文件
+
+## 无需 Codex：Windows 独立图形版
+
+### 第一次使用
+
+1. 点击 GitHub 页面右上角 **Code → Download ZIP**。
+2. 解压 ZIP，不要直接在压缩包内部运行。
+3. 打开 `standalone\windows` 文件夹。
+4. 双击 `Install-and-Run.bat`。
+5. 首次运行会把 `yt-dlp.exe` 和 FFmpeg 下载到当前文件夹的 `tools` 子目录，然后自动打开下载器。
+
+依赖只保存在本工具目录中，不要求安装 Codex，也不会修改 Codex 配置。FFmpeg 压缩包较大，首次下载需要一些时间。
+
+以后直接双击：
+
+```text
+standalone\windows\Run-Downloader.bat
+```
+
+图形界面支持：
+
+- 粘贴 YouTube 链接
+- 视频、MP3、SRT 字幕
+- 最佳、1080p、720p、480p 画质
+- 单个视频或完整播放列表
+- 读取本机 Chrome 登录状态
+- 选择保存目录
+- 实时查看下载日志和取消任务
+
+如果 Windows 阻止脚本运行，请右键 `.bat` 文件选择“属性”，解除来自网络文件的阻止后再运行。也可以在 PowerShell 中执行：
+
+```powershell
+cd .\standalone\windows
+powershell -ExecutionPolicy Bypass -File .\Install-Dependencies.ps1
+powershell -ExecutionPolicy Bypass -File .\YouTube-Downloader.ps1
+```
+
+### 独立版文件说明
+
+| 文件 | 用途 |
+|---|---|
+| `Install-and-Run.bat` | 第一次使用：安装便携依赖并启动 |
+| `Run-Downloader.bat` | 后续直接启动图形界面 |
+| `Install-Dependencies.ps1` | 下载或更新便携版 yt-dlp 和 FFmpeg |
+| `YouTube-Downloader.ps1` | Windows 图形界面主程序 |
+
+## 无需 Codex：macOS/Linux 独立版
+
+先安装依赖，然后运行脚本：
+
+```bash
+chmod +x standalone/unix/youtube-downloader.sh
+standalone/unix/youtube-downloader.sh "VIDEO_URL" video "$HOME/Downloads"
+standalone/unix/youtube-downloader.sh "VIDEO_URL" audio "$HOME/Downloads"
+standalone/unix/youtube-downloader.sh "VIDEO_URL" subtitles "$HOME/Downloads"
+```
+
+此模式同样不需要 Codex。
 
 ## 系统要求
 
